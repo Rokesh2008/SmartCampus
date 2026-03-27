@@ -1,0 +1,7 @@
+[
+  { "hour": 9, "name": "Orientation Session", "impact": 0.15 },
+  { "hour": 12, "name": "Cultural Club Meetup", "impact": 0.2 },
+  { "hour": 13, "name": "Lunch Rush", "impact": 0.25 },
+  { "hour": 15, "name": "Lab Block Changeover", "impact": 0.18 },
+  { "hour": 17, "name": "Sports Practice", "impact": 0.12 }
+]

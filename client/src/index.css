@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 240 50% 4%;
+  --foreground: 180 100% 90%;
+  
+  --card: 240 50% 6%;
+  --card-foreground: 180 100% 90%;
+  
+  --popover: 240 50% 6%;
+  --popover-foreground: 180 100% 90%;
+  
+  --primary: 180 100% 50%; /* Neon Cyan */
+  --primary-foreground: 240 50% 4%;
+  
+  --secondary: 280 100% 60%; /* Neon Purple */
+  --secondary-foreground: 0 0% 100%;
+  
+  --muted: 240 30% 15%;
+  --muted-foreground: 180 30% 60%;
+  
+  --accent: 120 100% 60%; /* Neon Green */
+  --accent-foreground: 240 50% 4%;
+  
+  --destructive: 0 100% 60%; /* Neon Red */
+  --destructive-foreground: 240 50% 4%;
+
+  --border: 180 100% 20%;
+  --input: 240 50% 10%;
+  --ring: 180 100% 50%;
+
+  --radius: 0.5rem;
+
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    background-image: 
+      linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center center;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-black/60 backdrop-blur-md border border-primary/30 shadow-[0_0_15px_rgba(0,240,255,0.1)];
+  }
+  .neon-glow {
+    box-shadow: 0 0 10px theme('colors.primary.DEFAULT'), 0 0 20px theme('colors.primary.DEFAULT');
+  }
+  .neon-glow-secondary {
+    box-shadow: 0 0 10px theme('colors.secondary.DEFAULT'), 0 0 20px theme('colors.secondary.DEFAULT');
+  }
+  .neon-text {
+    text-shadow: 0 0 5px theme('colors.primary.DEFAULT'), 0 0 10px theme('colors.primary.DEFAULT');
+  }
+}
+
+/* Futuristic Map Styling */
+.leaflet-layer,
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out,
+.leaflet-control-attribution {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(120%) saturate(150%);
+}
+
+.leaflet-container {
+  background: #000 !important;
+  font-family: var(--font-body) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply bg-black/80 backdrop-blur-md border border-primary/50 text-foreground rounded-lg !important;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3) !important;
+}
+
+.leaflet-popup-tip {
+  @apply bg-black/80 border border-primary/50 !important;
+}
+
+/* Custom Radar Animation */
+@keyframes radar-pulse {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.radar-marker::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  border-radius: 50%;
+  border: 2px solid theme('colors.primary.DEFAULT');
+  animation: radar-pulse 2s infinite ease-out;
+}
+/* Route flowing dash animation */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+.route-flow {
+  stroke-dasharray: 12 8;
+  animation: dash-flow 0.8s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.maplibregl-popup-content {
+  background: rgba(4, 8, 14, 0.92) !important;
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 18px !important;
+  color: hsl(var(--foreground));
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.15);
+  padding: 12px 14px !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgba(4, 8, 14, 0.92) !important;
+  border-bottom-color: rgba(4, 8, 14, 0.92) !important;
+}
+
+.map-popup span {
+  color: rgba(214, 228, 255, 0.72);
+  font-size: 12px;
+}

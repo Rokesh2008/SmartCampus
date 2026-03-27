@@ -1,0 +1,14 @@
+[
+  { "hour": 8, "minute": 30, "event_index": 0.1, "avg_heat": 0.28, "lunch_bias": 0, "crowd_score": 0.34 },
+  { "hour": 9, "minute": 0, "event_index": 0.2, "avg_heat": 0.42, "lunch_bias": 0, "crowd_score": 0.51 },
+  { "hour": 10, "minute": 30, "event_index": 0.25, "avg_heat": 0.57, "lunch_bias": 0, "crowd_score": 0.64 },
+  { "hour": 11, "minute": 15, "event_index": 0.1, "avg_heat": 0.46, "lunch_bias": 0, "crowd_score": 0.56 },
+  { "hour": 12, "minute": 0, "event_index": 0.3, "avg_heat": 0.62, "lunch_bias": 1, "crowd_score": 0.74 },
+  { "hour": 12, "minute": 45, "event_index": 0.4, "avg_heat": 0.7, "lunch_bias": 1, "crowd_score": 0.84 },
+  { "hour": 13, "minute": 15, "event_index": 0.35, "avg_heat": 0.73, "lunch_bias": 1, "crowd_score": 0.87 },
+  { "hour": 14, "minute": 0, "event_index": 0.2, "avg_heat": 0.55, "lunch_bias": 1, "crowd_score": 0.67 },
+  { "hour": 15, "minute": 15, "event_index": 0.45, "avg_heat": 0.61, "lunch_bias": 0, "crowd_score": 0.76 },
+  { "hour": 16, "minute": 30, "event_index": 0.28, "avg_heat": 0.48, "lunch_bias": 0, "crowd_score": 0.59 },
+  { "hour": 17, "minute": 45, "event_index": 0.18, "avg_heat": 0.39, "lunch_bias": 0, "crowd_score": 0.47 },
+  { "hour": 19, "minute": 0, "event_index": 0.05, "avg_heat": 0.22, "lunch_bias": 0, "crowd_score": 0.26 }
+]
