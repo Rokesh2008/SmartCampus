@@ -3,7 +3,7 @@
 Progressive web app for navigating a university campus with route guidance, realtime panels, offline support, and an admin dashboard. 
 
 
-![Smart Campus Platform](screenshot.png)
+![Smart Campus Platform](dashboard.png)
 
 
 ## What is safe to publish
