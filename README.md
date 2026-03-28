@@ -6,15 +6,6 @@ Progressive web app for navigating a university campus with route guidance, real
 ![Smart Campus Platform](dashboard.png)
 
 
-## What is safe to publish
-
-This repository is sanitized for GitHub:
-
-- No live `.env` file
-- No hardcoded database URL or session secret
-- No default seeded admin password
-- Local caches, logs, build output, and scratch assets are ignored
-
 ## Local setup
 
 1. Install dependencies with `npm install`
